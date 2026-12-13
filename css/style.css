@@ -1,0 +1,310 @@
+:root {
+  --bg-main: #0b1120;
+  --bg-card: #151f32;
+  --bg-card-hover: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(148, 163, 184, 0.16);
+
+  --c-trainer: #38bdf8;
+  --c-pokemon: #f43f5e;
+  --c-pokedex: #22d3ee;
+  --c-shop: #fbbf24;
+  --c-herbalist: #34d399;
+  --c-natures: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.12), transparent 40%),
+    var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Cabeçalho estilo Pokédex */
+.top-bar {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 1.4rem 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pokedex-lights {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.light {
+  border-radius: 50%;
+  display: inline-block;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.main-lens {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 30% 30%, #bae6fd, #0284c7 65%, #1e3a8a);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+}
+
+.light.red { width: 13px; height: 13px; background: #fca5a5; }
+.light.yellow { width: 13px; height: 13px; background: #fde047; }
+.light.green { width: 13px; height: 13px; background: #86efac; }
+
+.title-group h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #fee2e2;
+  opacity: 0.9;
+}
+
+/* Seletor Jogador / Mestre */
+.role-switcher {
+  display: flex;
+  background: rgba(11, 17, 32, 0.45);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 0.3rem;
+}
+
+.role-btn {
+  background: transparent;
+  border: none;
+  color: #fecaca;
+  padding: 0.55rem 1rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.role-btn:hover {
+  color: #ffffff;
+}
+
+.role-btn.active {
+  background: #ffffff;
+  color: #991b1b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Grade dos 6 Botões */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.menu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-card-hover);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.menu-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.menu-card:hover .card-icon {
+  transform: scale(1.08);
+}
+
+/* Temas individuais por botão */
+.card-trainer:hover { border-color: var(--c-trainer); }
+.card-trainer::before { background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 65%); }
+.card-trainer .card-icon { background: rgba(56, 189, 248, 0.14); color: var(--c-trainer); }
+
+.card-pokemon:hover { border-color: var(--c-pokemon); }
+.card-pokemon::before { background: radial-gradient(circle at top left, rgba(244, 63, 94, 0.14), transparent 65%); }
+.card-pokemon .card-icon { background: rgba(244, 63, 94, 0.14); color: var(--c-pokemon); }
+
+.card-pokedex:hover { border-color: var(--c-pokedex); }
+.card-pokedex::before { background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.12), transparent 65%); }
+.card-pokedex .card-icon { background: rgba(34, 211, 238, 0.14); color: var(--c-pokedex); }
+
+.card-shop:hover { border-color: var(--c-shop); }
+.card-shop::before { background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.12), transparent 65%); }
+.card-shop .card-icon { background: rgba(251, 191, 36, 0.14); color: var(--c-shop); }
+
+.card-herbalist:hover { border-color: var(--c-herbalist); }
+.card-herbalist::before { background: radial-gradient(circle at top left, rgba(52, 211, 153, 0.12), transparent 65%); }
+.card-herbalist .card-icon { background: rgba(52, 211, 153, 0.14); color: var(--c-herbalist); }
+
+.card-natures:hover { border-color: var(--c-natures); }
+.card-natures::before { background: radial-gradient(circle at top left, rgba(167, 139, 250, 0.14), transparent 65%); }
+.card-natures .card-icon { background: rgba(167, 139, 250, 0.14); color: var(--c-natures); }
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.card-info h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.card-arrow {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.menu-card:hover .card-arrow {
+  transform: translateX(5px);
+  color: var(--text-primary);
+}
+
+/* Rodapé */
+.bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 0.9rem 1.2rem;
+  background: rgba(21, 31, 50, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+#status-indicator {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Classes reutilizáveis para o cabeçalho das subpáginas */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  background: rgba(148, 163, 184, 0.15);
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+@media (max-width: 600px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .role-switcher {
+    width: 100%;
+  }
+  .role-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

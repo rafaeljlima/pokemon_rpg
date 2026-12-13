@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéTabletop — Menu Principal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Cabeçalho estilo Pokédex -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="pokedex-lights" aria-hidden="true">
+          <span class="light main-lens"></span>
+          <span class="light red"></span>
+          <span class="light yellow"></span>
+          <span class="light green"></span>
+        </div>
+
+        <div class="title-group">
+          <h1>PokéTabletop</h1>
+          <span class="subtitle">Companion & Sistema de RPG</span>
+        </div>
+      </div>
+
+      <nav class="role-switcher" aria-label="Selecionar perfil">
+        <button type="button" id="btn-role-player" class="role-btn active" onclick="setRole('jogador')">
+          <i class="ph-bold ph-user"></i> Jogador
+        </button>
+        <button type="button" id="btn-role-gm" class="role-btn" onclick="setRole('mestre')">
+          <i class="ph-bold ph-crown"></i> Mestre
+        </button>
+      </nav>
+    </header>
+
+    <!-- Menu principal com os 6 botões -->
+    <main>
+      <nav class="menu-grid" aria-label="Módulos do RPG">
+        <a href="pages/ficha-jogador.html" class="menu-card card-trainer">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-identification-card"></i>
+          </span>
+          <span class="card-info">
+            <h2>Ficha Jogador</h2>
+            <p>Dados do treinador, nível, inventário e recursos.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+
+        <a href="pages/ficha-pokemons.html" class="menu-card card-pokemon">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-pokeball"></i>
+          </span>
+          <span class="card-info">
+            <h2>Ficha Pokémons</h2>
+            <p>Equipe, atributos, golpes, lealdade, status e XP.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+
+        <a href="pages/pokedex.html" class="menu-card card-pokedex">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-magnifying-glass"></i>
+          </span>
+          <span class="card-info">
+            <h2>Pokedex</h2>
+            <p>Espécies, tipos, habilidades e informações de captura.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+
+        <a href="pages/loja.html" class="menu-card card-shop">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-storefront"></i>
+          </span>
+          <span class="card-info">
+            <h2>Loja</h2>
+            <p>Pokébolas, suprimentos, equipamentos e itens.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+
+        <a href="pages/herbanario.html" class="menu-card card-herbalist">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-plant"></i>
+          </span>
+          <span class="card-info">
+            <h2>Herbanario</h2>
+            <p>Berries, ervas, preparados e efeitos para o time.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+
+        <a href="pages/naturezas.html" class="menu-card card-natures">
+          <span class="card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-scales"></i>
+          </span>
+          <span class="card-info">
+            <h2>Naturezas</h2>
+            <p>Modificadores de atributos e preferências de sabor.</p>
+          </span>
+          <span class="card-arrow" aria-hidden="true">
+            <i class="ph-bold ph-caret-right"></i>
+          </span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="bottom-bar">
+      <span id="status-indicator">● Modo Local</span>
+      <span id="role-label">Perfil ativo: Jogador</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
